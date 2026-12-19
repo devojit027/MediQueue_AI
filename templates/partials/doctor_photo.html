@@ -1,0 +1,5 @@
+{% if doc.photo %}
+  <img src="{{ doc.photo.url }}" alt="{{ doc.name }}" class="{{ css|default:'doctor-photo' }}" loading="lazy">
+{% else %}
+  <div class="doctor-photo-placeholder"><i class="fas fa-user-md"></i></div>
+{% endif %}

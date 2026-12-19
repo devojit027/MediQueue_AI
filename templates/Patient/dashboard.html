@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Patient Dashboard | MediQueue{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+<h3 class="mb-4 fw-bold">Patient Dashboard</h3>
+
+<div class="alert alert-success">
+    Welcome to your Patient Dashboard,
+    <strong>{{ user.first_name|default:user.username }}</strong>!
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card dashboard-card shadow-sm p-3 h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-calendar-plus fs-1 text-primary mb-2"></i>
+                <h5>Book Appointment</h5>
+                <p class="text-muted">Browse doctors and join their live queue.</p>
+                <a href="{% url 'profilepg' %}" class="btn btn-primary">Book Now</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card dashboard-card shadow-sm p-3 h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-clock-history fs-1 text-success mb-2"></i>
+                <h5>My Appointments ({{ appointments|length }})</h5>
+                <p class="text-muted">Track your queue tokens and appointment status.</p>
+                <a href="{% url 'my_appointments' %}" class="btn btn-success">View Appointments</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card dashboard-card shadow-sm p-3 h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-person-gear fs-1 text-info mb-2"></i>
+                <h5>Update Profile</h5>
+                <p class="text-muted">Manage your personal and contact information.</p>
+                <a href="{% url 'update_profile' %}" class="btn btn-info text-white">Edit Profile</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mt-4">
+    <div class="card-header bg-primary text-white fw-semibold">
+        Patient Information
+    </div>
+    <div class="card-body">
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Name:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+        <p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+        <p><strong>Mobile:</strong> {{ user.mobile|default:"Not provided" }}</p>
+        <p><strong>Age:</strong> {{ profile.age|default:user.age|default:"Not provided" }}</p>
+        <p><strong>Gender:</strong> {{ profile.gender|default:user.gender|default:"Not provided" }}</p>
+        <p class="mb-0"><strong>Address:</strong> {{ profile.address|default:"Not provided" }}</p>
+    </div>
+</div>
+</div>
+{% endblock %}

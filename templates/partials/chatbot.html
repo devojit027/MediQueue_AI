@@ -1,0 +1,288 @@
+{% comment %}
+  AI Doctor Finder chatbot. Included once from base.html so it is available on every page.
+
+  Anything on the site can open it by carrying the attribute  data-chatbot-open
+  (the navbar "AI Doctor Finder" item and the footer link do). It can also be
+  opened with  window.MediQueueChat.open()  or by visiting any page with #ai in the URL.
+{% endcomment %}
+<style>
+  #chatbot-toggle {
+    position: fixed; right: 25px; bottom: 25px; z-index: 1060;
+    width: 60px; height: 60px; border-radius: 50%; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 25px; box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  }
+  #chatbot-window {
+    display: none; flex-direction: column;
+    position: fixed; right: 25px; bottom: 25px; z-index: 1060;
+    width: 370px; max-width: calc(100vw - 30px);
+    height: 540px; max-height: calc(100vh - 50px);
+    background: #fff; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 10px 40px rgba(15,23,42,.30);
+  }
+  #chatbot-window.is-open { display: flex; }
+  .chatbot-header { background: #0284c7; color: #fff; padding: 14px 16px; flex: 0 0 auto; }
+  .chatbot-header small { opacity: .85; }
+  #chat-messages { flex: 1 1 auto; overflow-y: auto; padding: 12px; background: #f1f5f9; }
+  .chat-message {
+    padding: 10px 12px; margin-bottom: 10px; border-radius: 12px;
+    max-width: 92%; font-size: 14px; overflow-wrap: anywhere; white-space: pre-line;
+  }
+  .chat-message.user-message { background: #0284c7; color: #fff; margin-left: auto; }
+  .chat-message.bot-message { background: #fff; border: 1px solid #e2e8f0; color: #1e293b; margin-right: auto; }
+  .chat-message.error-message { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+  .chat-doctor {
+    background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px;
+    margin-top: 10px; border-radius: 10px; white-space: normal;
+  }
+  .chat-doctor .chat-doctor-head { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+  .chat-doctor img, .chat-doctor .chat-doctor-ph {
+    width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: 0 0 48px;
+    background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center;
+  }
+  .chat-doctor h6 { margin: 0; font-size: 14px; font-weight: 700; }
+  .chat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; white-space: normal; }
+  /* match the site's blue instead of Bootstrap's default */
+  #chatbot-toggle, #chatbot-window .btn-primary { background: #0284c7; border-color: #0284c7; }
+  #chatbot-toggle:hover, #chatbot-window .btn-primary:hover { background: #0369a1; border-color: #0369a1; }
+  #chatbot-window .btn-outline-primary { color: #0284c7; border-color: #0284c7; }
+  #chatbot-window .btn-outline-primary:hover { background: #0284c7; color: #fff; }
+  .chat-chip {
+    border: 1px solid #bae6fd; background: #f0f9ff; color: #0369a1; border-radius: 999px;
+    padding: 4px 11px; font-size: 12.5px; cursor: pointer;
+  }
+  .chat-chip:hover { background: #e0f2fe; }
+  .chat-footer { flex: 0 0 auto; padding: 10px; border-top: 1px solid #e2e8f0; background: #fff; }
+  .chat-disclaimer { font-size: 11px; color: #94a3b8; text-align: center; margin-top: 6px; }
+</style>
+
+<!-- Floating button (shown while the chat is closed) -->
+<button id="chatbot-toggle" class="btn btn-primary" type="button" aria-label="Open AI Doctor Finder" data-chatbot-open>
+  <i class="fas fa-comments"></i>
+</button>
+
+<!-- Chat window -->
+<div id="chatbot-window" role="dialog" aria-label="AI Doctor Finder" aria-modal="false">
+  <div class="chatbot-header d-flex justify-content-between align-items-center">
+    <div>
+      <h6 class="mb-0"><i class="fas fa-robot me-1"></i> AI Doctor Finder</h6>
+      <small>Powered by Gemini AI &middot; not a medical diagnosis</small>
+    </div>
+    <button type="button" id="chatbot-close" class="btn btn-sm text-white" aria-label="Close chat">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <div id="chat-messages" aria-live="polite">
+    <div class="chat-message bot-message">Hello! Welcome to MediQueue. I am your AI Doctor Finder assistant.
+Tell me your health issue (for example "knee pain for a week") and I will suggest a suitable doctor.
+      <div class="chat-chips" id="chat-chips">
+        <button type="button" class="chat-chip">Knee pain</button>
+        <button type="button" class="chat-chip">Skin rash</button>
+        <button type="button" class="chat-chip">Child has fever</button>
+        <button type="button" class="chat-chip">Frequent headaches</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-footer">
+    <div class="input-group">
+      <input type="text" id="chat-input" class="form-control" placeholder="Describe your health issue..."
+             maxlength="1000" autocomplete="off" aria-label="Describe your health issue">
+      <button class="btn btn-primary" id="chat-send" type="button" aria-label="Send message">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+    <div class="chat-disclaimer">In an emergency call 112 or go to the nearest hospital.</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const API_URL   = "{% url 'chatbot_api' %}";
+  const CSRF      = "{{ csrf_token }}";
+  const IS_AUTH   = {{ user.is_authenticated|yesno:"true,false" }};
+  const USER_ROLE = "{{ user.role|default:''|escapejs }}";
+
+  const win      = document.getElementById("chatbot-window");
+  const toggle   = document.getElementById("chatbot-toggle");
+  const closeBtn = document.getElementById("chatbot-close");
+  const input    = document.getElementById("chat-input");
+  const sendBtn  = document.getElementById("chat-send");
+  const box      = document.getElementById("chat-messages");
+  const chips    = document.getElementById("chat-chips");
+
+  function isOpen() { return win.classList.contains("is-open"); }
+
+  function syncTriggers(open) {
+    document.querySelectorAll("[data-chatbot-open]").forEach(function (el) {
+      el.setAttribute("aria-expanded", open ? "true" : "false");
+      if (el.classList.contains("nav-link")) el.classList.toggle("active", open);
+    });
+  }
+
+  function open() {
+    win.classList.add("is-open");
+    toggle.style.display = "none";
+    syncTriggers(true);
+    box.scrollTop = box.scrollHeight;
+    input.focus();
+  }
+
+  function close() {
+    win.classList.remove("is-open");
+    toggle.style.display = "flex";
+    syncTriggers(false);
+  }
+
+  // Any element with data-chatbot-open opens the chat (navbar, footer, floating button...)
+  document.addEventListener("click", function (event) {
+    const trigger = event.target.closest("[data-chatbot-open]");
+    if (!trigger) return;
+    event.preventDefault();
+    open();
+  });
+  closeBtn.addEventListener("click", close);
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && isOpen()) close();
+  });
+  if (window.location.hash === "#ai") open();
+
+  window.MediQueueChat = { open: open, close: close, isOpen: isOpen };
+
+  // ---------------------------------------------------------------- rendering
+  function addMessage(text, extraClass) {
+    const div = document.createElement("div");
+    div.className = "chat-message " + (extraClass || "bot-message");
+    div.textContent = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    return div;
+  }
+
+  function addLine(card, label, value) {
+    if (!value) return;
+    const p = document.createElement("p");
+    p.className = "mb-1 small";
+    const b = document.createElement("strong");
+    b.textContent = label + ": ";
+    p.append(b, document.createTextNode(value));
+    card.appendChild(p);
+  }
+
+  function addDoctors(doctors, container) {
+    doctors.forEach(function (doc) {
+      const card = document.createElement("div");
+      card.className = "chat-doctor";
+
+      const head = document.createElement("div");
+      head.className = "chat-doctor-head";
+      if (doc.image) {
+        const img = document.createElement("img");
+        img.src = doc.image;
+        img.alt = doc.name;
+        head.appendChild(img);
+      } else {
+        const ph = document.createElement("div");
+        ph.className = "chat-doctor-ph";
+        ph.innerHTML = '<i class="fas fa-user-md"></i>';
+        head.appendChild(ph);
+      }
+      const name = document.createElement("h6");
+      name.textContent = doc.name;
+      head.appendChild(name);
+      card.appendChild(head);
+
+      addLine(card, "Department", doc.department);
+      addLine(card, "Specialization", doc.specialization);
+      addLine(card, "Degree", doc.degree);
+      addLine(card, "Experience", doc.experience_years + " years");
+      addLine(card, "Available", doc.schedule || "Schedule not published yet");
+
+      const actions = document.createElement("div");
+      actions.className = "d-flex gap-2 mt-2";
+
+      const view = document.createElement("a");
+      view.href = doc.url;
+      view.className = "btn btn-sm btn-outline-primary";
+      view.textContent = "View Details";
+      actions.appendChild(view);
+
+      // Doctors cannot book visits, so they only get the details link.
+      if (USER_ROLE !== "doctor") {
+        const book = document.createElement("button");
+        book.type = "button";
+        book.className = "btn btn-sm btn-primary";
+        book.textContent = IS_AUTH ? "Book Visit" : "Login to Book";
+        book.addEventListener("click", function () {
+          if (!IS_AUTH) {
+            close();
+            const modal = document.getElementById("loginModal");
+            if (modal) bootstrap.Modal.getOrCreateInstance(modal).show();
+          } else if (typeof window.openBooking === "function") {
+            close();                                   // home page: booking pop-up
+            window.openBooking(doc.id, doc.name);
+          } else {
+            window.location.href = doc.url;            // other pages: doctor page has the booking buttons
+          }
+        });
+        actions.appendChild(book);
+      }
+
+      card.appendChild(actions);
+      container.appendChild(card);
+    });
+  }
+
+  // ------------------------------------------------------------------ network
+  async function askChatbot(message) {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-CSRFToken": CSRF },
+      body: JSON.stringify({ message: message })
+    });
+    let data = {};
+    try { data = await response.json(); } catch (e) { /* server returned an HTML error page */ }
+    if (!response.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+    return data;
+  }
+
+  async function sendMessage(text) {
+    const message = (text || input.value).trim();
+    if (!message || sendBtn.disabled) return;
+
+    if (chips) chips.remove();
+    addMessage(message, "user-message");
+    input.value = "";
+    sendBtn.disabled = true;
+    const loading = addMessage("Please wait... finding the right doctor for you.");
+
+    try {
+      const data = await askChatbot(message);
+      loading.remove();
+      const reply = addMessage(data.message || "Here are some suggestions.");
+      if (data.doctors && data.doctors.length) addDoctors(data.doctors, reply);
+    } catch (error) {
+      loading.className = "chat-message bot-message error-message";
+      loading.textContent = error.message;
+    } finally {
+      sendBtn.disabled = false;
+      input.focus();
+      box.scrollTop = box.scrollHeight;
+    }
+  }
+
+  sendBtn.addEventListener("click", function () { sendMessage(); });
+  input.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") { event.preventDefault(); sendMessage(); }
+  });
+  if (chips) {
+    chips.addEventListener("click", function (event) {
+      const chip = event.target.closest(".chat-chip");
+      if (chip) sendMessage(chip.textContent);
+    });
+  }
+})();
+</script>

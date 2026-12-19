@@ -1,0 +1,74 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Login | Hospital Management{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+<div class="row justify-content-center mt-5">
+
+    <div class="col-md-5">
+
+        <div class="card shadow dashboard-card">
+
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-0">User Login</h4>
+            </div>
+
+            <div class="card-body p-4">
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+
+                        <input type="text"
+                               name="username"
+                               class="form-control"
+                               placeholder="Enter username"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+
+                        <input type="password"
+                               name="password"
+                               class="form-control"
+                               placeholder="Enter password"
+                               required>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        Login
+                    </button>
+
+                </form>
+
+                <hr>
+
+                <div class="text-center">
+                    <p>Don't have an account?</p>
+
+                    <a href="{% url 'patient_register' %}">
+                        Patient Registration
+                    </a>
+
+                    <br>
+
+                    <a href="{% url 'doctor_register' %}">
+                        Doctor Registration
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</div>
+{% endblock %}

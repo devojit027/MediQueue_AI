@@ -1,0 +1,482 @@
+[
+  {
+    "model": "Doctor.department",
+    "pk": 1,
+    "fields": {
+      "name": "Orthopedic",
+      "slug": "orthopedic",
+      "photo": "departments/Orthopedic.jpg",
+      "description": "Orthopedics & Musculoskeletal Care\r\n\r\nHelping You Move Freely, Recover Faster, and Live Without Pain\r\nWhether you are dealing with a sudden sports injury, a fracture, or long-standing joint and back pain, our Orthopedics Department provides comprehensive, patient-centered care to restore your mobility and quality of life. We diagnose, treat, and rehabilitate conditions affecting your entire musculoskeletal system—including your bones, joints, muscles, ligaments, tendons, and spine.\r\n\r\nOur Approach to Your Care\r\n\r\nAt our clinic, seeing an orthopedic specialist does not automatically mean surgery. We believe in conservative care first. Our doctors take the time to accurately diagnose the root cause of your pain using thorough physical exams and modern imaging, then build a personalized recovery plan around your lifestyle and goals.\r\n• Step 1: Accurate Diagnosis — Detailed clinical evaluation paired with on-site or coordinated X-ray, ultrasound, and MRI diagnostics.\r\n• Step 2: Non-Surgical Relief — Prioritizing physical therapy, guided rehabilitation, targeted medications, bracing, and precision joint injections to heal your body naturally.\r\n• Step 3: Advanced Surgical Solutions — When surgery is the safest and most effective path forward, our specialists perform minimally invasive and modern reconstructive procedures designed for faster recovery and lasting results.\r\n\r\nConditions We Treat\r\n\r\nWe care for patients of all ages—from active children and athletes to working professionals and seniors:\r\n• Joint Pain & Arthritis: Osteoarthritis, rheumatoid joint damage, stiffness, and wear-and-tear in the knees, hips, and shoulders.\r\n• Spine, Neck & Back Conditions: Chronic lower back pain, neck stiffness, slipped or herniated discs, sciatica, and posture-related strain.\r\n• Sports & Soft-Tissue Injuries: Ligament tears (such as ACL injuries), meniscus tears, rotator cuff injuries, tennis elbow, sprains, and muscle strains.\r\n• Fractures & Trauma Care: Immediate evaluation, casting, splinting, and surgical fixation for broken bones and dislocations.\r\n• Hand, Wrist & Foot Problems: Carpal tunnel syndrome, trigger finger, tendonitis, plantar fasciitis, heel pain, and ankle instability.\r\n• Pediatric & Age-Related Bone Health: Growth-related joint pain, flat feet, osteoporosis management, and fall-prevention support.\r\n\r\nServices & Treatments Offered\r\n\r\n• Comprehensive Orthopedic Consultations\r\n• Fracture Management, Casting & Splinting\r\n• Guided Physiotherapy & Post-Injury Rehabilitation\r\n• Intra-Articular & Soft-Tissue Pain Relief Injections\r\n• Minimally Invasive Arthroscopy (Keyhole Joint Surgery)\r\n• Total & Partial Joint Replacement (Knee, Hip & Shoulder)\r\n• Sports Injury Prevention & Return-to-Play Programs\r\n\r\nWhen Should You Visit an Orthopedic Specialist?\r\n\r\nYou don't have to live with persistent aches or limited movement. Consider scheduling a visit if you experience:\r\n• Joint, back, or neck pain lasting more than a few days\r\n• Swelling, redness, or warmth around a joint or bone\r\n• Stiffness that makes daily activities—like climbing stairs, walking, or lifting—difficult\r\n• A joint that feels unstable, locks up, or gives way\r\n• Numbness, tingling, or weakness in your arms, hands, legs, or feet\r\n• Pain or limited motion following a fall, twist, or sports injury\r\n\r\nBook Your Consultation\r\n\r\nTake the first step toward pain-free movement. Contact our front desk or book an appointment online to meet with our orthopedic specialists.",
+      "is_active": true,
+      "created_at": "2026-12-12T21:30:30.028991+00:00"
+    }
+  },
+  {
+    "model": "Doctor.department",
+    "pk": 2,
+    "fields": {
+      "name": "Cardiology",
+      "slug": "cardiology",
+      "photo": "departments/CADIOLOGI.jpg",
+      "description": "Department: Cardiology (Heart & Cardiovascular Care).\r\nTreats symptoms: chest pain, chest tightness or pressure, heart palpitations, irregular or fast heartbeat, shortness of breath during rest or exertion, dizziness, fainting, swollen ankles or feet, and high blood pressure readings.\r\nConditions & Services: hypertension (high BP), coronary artery disease, heart attack history, arrhythmia, heart failure, high cholesterol, ECG, echocardiogram, angiography, and routine cardiac checkups.\r\nRouting rule: Recommend Cardiology whenever a patient mentions heart issues, blood pressure management, or chest discomfort. (Note: Advise immediate emergency care for severe, sudden crushing chest pain radiating to the arm or jaw).",
+      "is_active": true,
+      "created_at": "2026-12-18T16:54:43.145535+00:00"
+    }
+  },
+  {
+    "model": "Doctor.department",
+    "pk": 3,
+    "fields": {
+      "name": "Pediatrics",
+      "slug": "pediatrics",
+      "photo": "departments/image_5573fe52.jpg",
+      "description": "Department: Pediatrics (Infant, Child & Adolescent Healthcare for ages 0 to 17 years).\r\nTreats symptoms: fever in babies or children, childhood cough and cold, ear pain, sore throat, stomach ache, vomiting, diarrhea, childhood skin rashes, poor appetite, or delayed growth and milestones.\r\nConditions & Services: newborn and neonatal care, child vaccinations and immunization schedules, routine child growth and weight checkups, pediatric asthma, seasonal viral infections, nutrition guidance, and general childhood illnesses.\r\nRouting rule: Recommend Pediatrics whenever the patient is a newborn, infant, toddler, child, or teenager under 18 seeking general medical care or vaccinations.",
+      "is_active": true,
+      "created_at": "2026-12-18T16:58:20.640727+00:00"
+    }
+  },
+  {
+    "model": "Doctor.department",
+    "pk": 5,
+    "fields": {
+      "name": "Dermatology",
+      "slug": "dermatology",
+      "photo": "departments/image_931c7893.jpg",
+      "description": "Department: Dermatology (Skin, Hair & Nail Care).\r\nTreats symptoms: itchy skin, red rashes, severe acne or pimples, dark spots, pigmentation, sudden hair fall, dandruff, scalp itching, dry or flaky skin patches, fungal infections (ringworm), hives, warts, moles, and brittle or discolored nails.\r\nConditions & Services: eczema, psoriasis, allergic skin reactions, bacterial or fungal skin infections, alopecia (hair loss), vitiligo, sunburn, scar treatment, mole screening, and medical cosmetology.\r\nRouting rule: Recommend Dermatology whenever a patient asks about external skin problems, allergies on the skin, hair loss, scalp issues, or nail infections.",
+      "is_active": true,
+      "created_at": "2026-12-18T17:00:14.197492+00:00"
+    }
+  },
+  {
+    "model": "Doctor.department",
+    "pk": 6,
+    "fields": {
+      "name": "Neurology",
+      "slug": "neurology",
+      "photo": "departments/image_1fd889a6.jpg",
+      "description": "Department: Neurology (Brain, Spine Nerves & Nervous System Care).\r\nTreats symptoms: severe or frequent headaches, migraines, seizures or fits, tremors or shaking hands, numbness or tingling in hands and feet,chronic dizziness or vertigo, memory loss, confusion, balance problems, facial weakness, and nerve pain.\r\nConditions & Services: migraine management, epilepsy, stroke recovery and post-stroke care, Parkinson's disease, peripheral neuropathy, multiple sclerosis, Alzheimer's or dementia evaluation, and sleep-related neurological disorders.\r\nRouting rule: Recommend Neurology whenever a patient describes brain, nerve, seizure, memory, coordination, or chronic headache symptoms. (Note: Advise immediate emergency care for sudden stroke signs like facial drooping, arm weakness, or slurred speech).",
+      "is_active": true,
+      "created_at": "2026-12-18T17:01:11.524717+00:00"
+    }
+  },
+  {
+    "model": "Doctor.department",
+    "pk": 7,
+    "fields": {
+      "name": "Gynecology",
+      "slug": "gynecology",
+      "photo": "departments/image_29825f0c.jpg",
+      "description": "Department: Gynecology & Obstetrics (Women's Reproductive Health & Pregnancy Care).\r\nTreats symptoms: irregular, missed, heavy, or painful menstrual periods, pelvic or lower abdominal pain in women, abnormal vaginal discharge or itching, pregnancy confirmation, morning sickness, fertility concerns, and menopause symptoms (hot flashes, mood or cycle changes).\r\nConditions & Services: pregnancy checkups (prenatal, antenatal, and postnatal care), high-risk pregnancy management, PCOS/PCOD, uterine fibroids, ovarian cysts, endometriosis, urinary or vaginal infections, family planning, contraception, and routine Pap smears.\r\nRouting rule: Recommend Gynecology whenever a female patient asks about pregnancy, maternity care, menstrual cycle issues, PCOS, fertility, or reproductive health.",
+      "is_active": true,
+      "created_at": "2026-12-18T17:02:21.788024+00:00"
+    }
+  },
+  {
+    "model": "Doctor.department",
+    "pk": 8,
+    "fields": {
+      "name": "General Medicine",
+      "slug": "general-medicine",
+      "photo": "departments/image_491c001b.jpg",
+      "description": "Department: General Medicine (Primary Care & Internal Medicine for Adults).\r\nTreats symptoms: adult fever, cold, cough, sore throat, flu symptoms, body ache, fatigue, weakness, mild headaches, fluctuating blood sugar, routine infections, and unexplained weight changes.\r\nConditions & Services: viral fever, typhoid, malaria, dengue, diabetes management, thyroid disorders, mild hypertension, seasonal infections, and general adult health checkups.\r\nRouting rule: Recommend General Medicine as the default starting point when an adult patient has fever, common viral illness, multiple general symptoms, diabetes/thyroid concerns, or is unsure which specialist to visit.",
+      "is_active": true,
+      "created_at": "2026-12-18T17:03:54.782216+00:00"
+    }
+  },
+  {
+    "model": "Doctor.department",
+    "pk": 9,
+    "fields": {
+      "name": "Radiology",
+      "slug": "radiology",
+      "photo": "departments/image_6c64e6d9.jpg",
+      "description": "Department: Radiology & Diagnostic Medical Imaging (X-Ray, Ultrasound, CT & MRI Scans).\r\nTreats & Handles: patients referred for internal body scans, fracture imaging, pregnancy ultrasound scans, abdominal sonography, chest X-rays, brain or spine MRI, CT scans, mammography, and AI-assisted diagnostic scan interpretation.\r\nConditions & Services: digital X-ray, USG (ultrasound), Doppler study, high-resolution CT scan, MRI scan, tumor or lesion detection, bone density scan (DEXA), and image-guided biopsies.\r\nRouting rule: Recommend Radiology whenever a patient asks to book a scan, X-ray, ultrasound, MRI, CT scan, or needs diagnostic imaging interpretation.",
+      "is_active": true,
+      "created_at": "2026-12-18T17:04:54.502754+00:00"
+    }
+  },
+  {
+    "model": "Accounts.customuser",
+    "pk": 5,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$OXnlqgXaL5w9cjhuP16mlU$rj8feHzxGhfY/xwgbqgZL1R6v6YjOeYMz4T0RqcgyLA=",
+      "last_login": "2026-12-12T21:42:32.446769+00:00",
+      "is_superuser": false,
+      "username": "OrthoDoctor1",
+      "first_name": "Dr. Parthajit",
+      "last_name": "Bose",
+      "email": "bose@gmail.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-12T21:37:13.800881+00:00",
+      "groups": [],
+      "user_permissions": [],
+      "role": "doctor",
+      "mobile": "9854671203",
+      "gender": "Male",
+      "age": null
+    }
+  },
+  {
+    "model": "Accounts.customuser",
+    "pk": 6,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$Sfy9NSlTqlYnvwuMaUZwh2$5DhYzH7pCg3ueT4ruAWH3rVsJaKoJZvwuk+K3JA5CXk=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "dr.arindam_sen",
+      "first_name": "Arindam",
+      "last_name": "Sen",
+      "email": "arindam.sen@mediqueue.in",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-18T17:20:13+00:00",
+      "groups": [],
+      "user_permissions": [],
+      "role": "doctor",
+      "mobile": "9830145210",
+      "gender": "Male",
+      "age": null
+    }
+  },
+  {
+    "model": "Accounts.customuser",
+    "pk": 7,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$WPlWWdAt3tbgZag1miGACr$1ykEC/Ps+kpbZAeiDKHtqFwuRlHYRxKySiQzuIYboOQ=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "dr.ananya_ghosh",
+      "first_name": "Ananya",
+      "last_name": "Ghosh",
+      "email": "ananya.ghosh@mediqueue.in",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-18T17:22:24+00:00",
+      "groups": [],
+      "user_permissions": [],
+      "role": "doctor",
+      "mobile": "9051478963",
+      "gender": "Female",
+      "age": null
+    }
+  },
+  {
+    "model": "Accounts.customuser",
+    "pk": 8,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$Jm0YrcXAnmoXeJptX7CgDz$mF1OEsV/6WLXCIEiZZ9I8NCSNs3E9CvzoOuZ6FIesD4=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "dr.saurav_chatterjee",
+      "first_name": "Saurav",
+      "last_name": "Chatterjee",
+      "email": "saurav.chatterjee@mediqueue.in",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-18T17:25:20.450849+00:00",
+      "groups": [],
+      "user_permissions": [],
+      "role": "doctor",
+      "mobile": "9830456123",
+      "gender": "Male",
+      "age": null
+    }
+  },
+  {
+    "model": "Accounts.customuser",
+    "pk": 9,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$no0rM1yTLhGsLvJqlwkpHR$VbDt92u3VlbxJXG/t4kO8nQjMy5W8M/6LSz03oc9V9U=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "dr.rituparna_bose",
+      "first_name": "Rituparna",
+      "last_name": "Bose",
+      "email": "rituparna.bose@mediqueue.in",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-18T17:27:00+00:00",
+      "groups": [],
+      "user_permissions": [],
+      "role": "doctor",
+      "mobile": "9836412587",
+      "gender": "Female",
+      "age": null
+    }
+  },
+  {
+    "model": "Accounts.customuser",
+    "pk": 10,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$UequPk08qZRIGS7WdEA0Wk$r6F+1jQ40a9A8qmZxCMr0JNj9080OF+RB44n4Iz7wQ8=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "dr.debashis_mitra",
+      "first_name": "Debashis",
+      "last_name": "Mitra",
+      "email": "debashis.mitra@mediqueue.in",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-18T17:28:44.697791+00:00",
+      "groups": [],
+      "user_permissions": [],
+      "role": "doctor",
+      "mobile": "9433159874",
+      "gender": "Male",
+      "age": null
+    }
+  },
+  {
+    "model": "Accounts.customuser",
+    "pk": 11,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$Oegj2RfKwLBLEPb6WOWF72$aO01gzJmRi+GBPDUG16jPPVHaaoT70nqlNrGM+sVtQc=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "dr.priyanka_das",
+      "first_name": "Priyanka",
+      "last_name": "Das",
+      "email": "priyanka.das@mediqueue.in",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-18T17:31:01.468949+00:00",
+      "groups": [],
+      "user_permissions": [],
+      "role": "doctor",
+      "mobile": "9831278451",
+      "gender": "Female",
+      "age": null
+    }
+  },
+  {
+    "model": "Accounts.customuser",
+    "pk": 12,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$DNmCpD0vXV77aHGJOQ0MUI$vajw7C32K1WNhUzChSgbXVhxfhQMHTzvjqtZ9IXRMXU=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "dr.abhijit_nandi",
+      "first_name": "Abhijit",
+      "last_name": "Nandi",
+      "email": "abhijit.nandi@mediqueue.in",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-18T17:32:16+00:00",
+      "groups": [],
+      "user_permissions": [],
+      "role": "doctor",
+      "mobile": "9830741852",
+      "gender": "Male",
+      "age": null
+    }
+  },
+  {
+    "model": "Doctor.doctor",
+    "pk": 4,
+    "fields": {
+      "user": 5,
+      "name": "Dr. Parthajit Bose",
+      "photo": "doctors/OrthoDoc1_JZksDv1.jpg",
+      "department": 1,
+      "mobile": "9854671203",
+      "gender": "Male",
+      "degree": "MBBS, MS Ortho",
+      "specilization": "Orthopedic",
+      "experience_years": 10,
+      "bio": "Dr. Parthajit Bose, MBBS, MS Ortho is a dedicated orthopedic specialist focused on helping patients move comfortably and get back to the activities they love. From everyday joint pain and arthritis to sports injuries, fractures, and mobility issues, Dr. Bose builds personalized care plans that start with conservative, non-surgical options whenever possible and turn to advanced surgical solutions when needed. Known for clear communication and a calm, supportive approach, Dr. Bose takes the time to explain every step so patients feel confident in their recovery."
+    }
+  },
+  {
+    "model": "Doctor.doctor",
+    "pk": 5,
+    "fields": {
+      "user": 6,
+      "name": "Dr. Arindam Sen",
+      "photo": "doctors/image_4f0d2e5d.jpg",
+      "department": 2,
+      "mobile": "9830145210",
+      "gender": "Male",
+      "degree": "MBBS, MD (General Medicine), DM (Cardiology)",
+      "specilization": "Interventional Cardiology",
+      "experience_years": 14,
+      "bio": "Dr. Arindam Sen is an interventional cardiologist who diagnoses and treats heart and blood-vessel conditions. He sees patients with chest pain, breathlessness, palpitations, high blood pressure, high cholesterol and blocked arteries, and performs angiography and angioplasty. He also follows up heart-attack survivors and guides patients on keeping their heart healthy."
+    }
+  },
+  {
+    "model": "Doctor.doctor",
+    "pk": 6,
+    "fields": {
+      "user": 7,
+      "name": "Dr. Ananya Ghosh",
+      "photo": "doctors/image_11506dc3.jpg",
+      "department": 5,
+      "mobile": "9051478963",
+      "gender": "Female",
+      "degree": "MBBS, MD (Dermatology, Venereology & Leprosy)",
+      "specilization": "Clinical Dermatology & Cosmetology",
+      "experience_years": 7,
+      "bio": "Dr. Ananya Ghosh is a dermatologist who treats conditions of the skin, hair and nails. She sees patients with acne, rashes, eczema, psoriasis, fungal and bacterial skin infections, allergies, itching, hair fall, dandruff and pigmentation, and also offers cosmetology advice for skin health and appearance."
+    }
+  },
+  {
+    "model": "Doctor.doctor",
+    "pk": 7,
+    "fields": {
+      "user": 8,
+      "name": "Dr. Saurav Chatterjee",
+      "photo": "doctors/image_6589c778.jpg",
+      "department": 8,
+      "mobile": "9830456123",
+      "gender": "Male",
+      "degree": "MBBS, MD (General Medicine)",
+      "specilization": "Internal Medicine & Diabetology",
+      "experience_years": 13,
+      "bio": "Dr. Saurav Chatterjee is a general physician and diabetologist who manages everyday and long-term medical problems in adults. He treats fever, cough and cold, infections, weakness and fatigue, body ache, high blood pressure, thyroid problems and, in particular, diabetes, helping patients keep blood sugar under control and prevent complications."
+    }
+  },
+  {
+    "model": "Doctor.doctor",
+    "pk": 8,
+    "fields": {
+      "user": 9,
+      "name": "Dr. Rituparna Bose",
+      "photo": "doctors/image_4aaa20ac.jpg",
+      "department": 7,
+      "mobile": "9836412587",
+      "gender": "Female",
+      "degree": "MBBS, MS (Obstetrics & Gynaecology), FICOG",
+      "specilization": "Obstetrics & High-Risk Pregnancy",
+      "experience_years": 11,
+      "bio": "Dr. Rituparna Bose is an obstetrician and gynaecologist caring for women at every stage of life. She provides antenatal care and manages high-risk pregnancies and deliveries, and also treats irregular or painful periods, PCOS, fertility concerns, menopause symptoms and other women's health problems."
+    }
+  },
+  {
+    "model": "Doctor.doctor",
+    "pk": 9,
+    "fields": {
+      "user": 10,
+      "name": "Dr. Debashis Mitra",
+      "photo": "doctors/image_6184b669.jpg",
+      "department": 6,
+      "mobile": "9433159874",
+      "gender": "Male",
+      "degree": "MBBS, MD (Medicine), DM (Neurology)",
+      "specilization": "Stroke & Neurocritical Care",
+      "experience_years": 16,
+      "bio": "Dr. Debashis Mitra is a neurologist who treats disorders of the brain, spine and nerves. He sees patients with headaches and migraine, dizziness, seizures and epilepsy, numbness or weakness, memory problems and Parkinson's disease, and provides urgent stroke care and neurocritical management."
+    }
+  },
+  {
+    "model": "Doctor.doctor",
+    "pk": 10,
+    "fields": {
+      "user": 11,
+      "name": "Dr. Priyanka Das",
+      "photo": "doctors/image_54cd93d2.jpg",
+      "department": 3,
+      "mobile": "9831278451",
+      "gender": "Female",
+      "degree": "MBBS, MD (Pediatrics), DCH",
+      "specilization": "Pediatric & Neonatal Care",
+      "experience_years": 9,
+      "bio": "Dr. Priyanka Das is a paediatrician caring for newborns, infants, children and teenagers. She treats childhood fever, cough and cold, infections, stomach upsets, growth and nutrition problems and allergies, gives routine vaccinations and well-baby check-ups, and provides neonatal care for newborns."
+    }
+  },
+  {
+    "model": "Doctor.doctor",
+    "pk": 11,
+    "fields": {
+      "user": 12,
+      "name": "Dr. Abhijit Nandi",
+      "photo": "doctors/image_fc393e46.jpg",
+      "department": 9,
+      "mobile": "9830741852",
+      "gender": "Male",
+      "degree": "MBBS, MD (Radiodiagnosis), DNB",
+      "specilization": "Diagnostic Radiology, CT/MRI & AI Medical Imaging",
+      "experience_years": 13,
+      "bio": "Dr. Abhijit Nandi is a radiologist who performs and interprets medical imaging, including X-ray, ultrasound, CT scan and MRI. He works closely with other doctors to help diagnose fractures, infections, tumours and internal organ problems, and uses AI-assisted imaging tools to support accurate reports."
+    }
+  },
+  {
+    "model": "Doctor.schedule",
+    "pk": 1,
+    "fields": {
+      "doctors": 4,
+      "days": "Mon, Wed, Fri",
+      "time_slot": "10:00 AM - 01:00 PM",
+      "slot_minutes": 30
+    }
+  },
+  {
+    "model": "Doctor.schedule",
+    "pk": 2,
+    "fields": {
+      "doctors": 5,
+      "days": "Mon, Tue, Thu, Sat",
+      "time_slot": "09:00 AM - 12:00 PM",
+      "slot_minutes": 30
+    }
+  },
+  {
+    "model": "Doctor.schedule",
+    "pk": 3,
+    "fields": {
+      "doctors": 6,
+      "days": "Tue, Thu, Sat",
+      "time_slot": "11:00 AM - 02:00 PM",
+      "slot_minutes": 20
+    }
+  },
+  {
+    "model": "Doctor.schedule",
+    "pk": 4,
+    "fields": {
+      "doctors": 7,
+      "days": "Monday to Friday",
+      "time_slot": "10:00 AM - 01:00 PM",
+      "slot_minutes": 15
+    }
+  },
+  {
+    "model": "Doctor.schedule",
+    "pk": 5,
+    "fields": {
+      "doctors": 8,
+      "days": "Mon, Wed, Fri",
+      "time_slot": "02:00 PM - 05:00 PM",
+      "slot_minutes": 30
+    }
+  },
+  {
+    "model": "Doctor.schedule",
+    "pk": 6,
+    "fields": {
+      "doctors": 9,
+      "days": "Tue, Thu",
+      "time_slot": "03:00 PM - 06:00 PM",
+      "slot_minutes": 30
+    }
+  },
+  {
+    "model": "Doctor.schedule",
+    "pk": 7,
+    "fields": {
+      "doctors": 10,
+      "days": "Monday to Saturday",
+      "time_slot": "05:00 PM - 08:00 PM",
+      "slot_minutes": 15
+    }
+  },
+  {
+    "model": "Doctor.schedule",
+    "pk": 8,
+    "fields": {
+      "doctors": 11,
+      "days": "Mon, Wed, Sat",
+      "time_slot": "09:00 AM - 12:00 PM",
+      "slot_minutes": 30
+    }
+  }
+]

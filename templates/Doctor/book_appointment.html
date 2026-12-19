@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5" style="max-width: 640px;">
+    <h2>Book Appointment with {{ doctor.name }}</h2>
+    <div class="alert alert-info mt-3">
+        <div><strong>Days:</strong> {{ schedule.days }}</div>
+        <div><strong>Hours:</strong> {{ schedule.time_slot }}</div>
+        <div><strong>Each appointment:</strong> {{ schedule.slot_minutes }} minutes (one patient per slot)</div>
+    </div>
+
+    <form method="post" id="bookingForm" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold" for="{{ form.appointment_date.id_for_label }}">Date</label>
+            {{ form.appointment_date }}
+            {% for error in form.appointment_date.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold" for="{{ form.appointment_time.id_for_label }}">Time slot</label>
+            {{ form.appointment_time }}
+            <div id="slotHint" class="form-text"></div>
+            {% for error in form.appointment_time.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold" for="{{ form.reason.id_for_label }}">Reason / Symptoms (optional)</label>
+            {{ form.reason }}
+            {% for error in form.reason.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+        </div>
+
+        <button type="submit" id="bookBtn" class="btn btn-success" disabled>Confirm Appointment</button>
+        <a href="{% url 'doctor_detail' doctor.id %}" class="btn btn-outline-secondary ms-2">Back</a>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% include 'partials/slot_picker.html' %}
+<script>
+  (function () {
+    const picker = SlotPicker({
+      dateInput: document.getElementById("{{ form.appointment_date.id_for_label }}"),
+      timeSelect: document.getElementById("{{ form.appointment_time.id_for_label }}"),
+      hint: document.getElementById("slotHint"),
+      submitBtn: document.getElementById("bookBtn"),
+      url: function () { return "{% url 'doctor_slots' doctor.id %}"; },
+      scheduleId: "{{ schedule.id }}"
+    });
+    // Re-load slots when the page opens (and keep the choice after a validation error).
+    picker.load("{{ form.appointment_time.value|default_if_none:''|escapejs }}");
+  })();
+</script>
+{% endblock %}

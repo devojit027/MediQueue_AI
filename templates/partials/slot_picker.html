@@ -1,0 +1,94 @@
+<script>
+/*
+ * Slot picker: fills a <select> with the doctor's time slots for the chosen date.
+ * Booked / already-passed slots are shown but disabled. The server re-checks
+ * everything on submit, so this is only for convenience.
+ *
+ *   const picker = SlotPicker({
+ *     dateInput, timeSelect, hint, submitBtn,      // DOM elements
+ *     url: () => "/doctor/3/slots/",              // returns null while no doctor chosen
+ *     scheduleId: 7                               // optional: limit to one schedule
+ *   });
+ *   picker.load(selectedValue?);
+ */
+function SlotPicker(opts) {
+  let latest = 0;
+
+  function setHint(text, isError) {
+    if (!opts.hint) return;
+    opts.hint.textContent = text || "";
+    opts.hint.classList.toggle("text-danger", !!isError);
+    opts.hint.classList.toggle("text-muted", !isError);
+  }
+
+  function placeholder(text) {
+    opts.timeSelect.innerHTML = "";
+    const o = document.createElement("option");
+    o.value = "";
+    o.textContent = text;
+    opts.timeSelect.appendChild(o);
+    sync();
+  }
+
+  function sync() {
+    if (opts.submitBtn) opts.submitBtn.disabled = !opts.timeSelect.value;
+  }
+
+  function render(data, selected) {
+    const free = data.slots.filter(function (s) { return s.available; });
+    if (!free.length) {
+      placeholder(data.slots.length ? "No free slots on this date" : "Doctor not available");
+      setHint(data.message || "No free slots on this date.", true);
+      return;
+    }
+    opts.timeSelect.innerHTML = "";
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = "Select a time slot";
+    opts.timeSelect.appendChild(first);
+
+    data.slots.forEach(function (s) {
+      const o = document.createElement("option");
+      o.value = s.value;
+      o.disabled = !s.available;
+      o.textContent = s.label + (s.available ? "" : s.state === "booked" ? " \u2014 booked" : " \u2014 passed");
+      opts.timeSelect.appendChild(o);
+    });
+    if (selected && free.some(function (s) { return s.value === selected; })) {
+      opts.timeSelect.value = selected;
+    }
+    setHint(free.length + " free slot" + (free.length === 1 ? "" : "s") + " available.", false);
+    sync();
+  }
+
+  async function load(selected) {
+    const base = opts.url();
+    const date = opts.dateInput.value;
+    if (!base || !date) {
+      placeholder("Choose a date to see free slots");
+      setHint("", false);
+      return;
+    }
+    placeholder("Loading slots\u2026");
+    setHint("", false);
+    const ticket = ++latest;
+    try {
+      let query = "?date=" + encodeURIComponent(date);
+      if (opts.scheduleId) query += "&schedule=" + encodeURIComponent(opts.scheduleId);
+      const resp = await fetch(base + query, { headers: { "Accept": "application/json" } });
+      const data = await resp.json();
+      if (ticket !== latest) return;            // a newer request replaced this one
+      if (!resp.ok) throw new Error(data.error || "Could not load time slots.");
+      render(data, selected);
+    } catch (err) {
+      if (ticket !== latest) return;
+      placeholder("Could not load slots");
+      setHint(err.message, true);
+    }
+  }
+
+  opts.dateInput.addEventListener("change", function () { load(); });
+  opts.timeSelect.addEventListener("change", sync);
+  return { load: load };
+}
+</script>

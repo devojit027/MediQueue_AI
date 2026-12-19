@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Doctor Queue & Appointments Dashboard</h2>
+        {% if doctor %}
+        <span class="badge bg-primary fs-6">{{ doctor.name }} ({{ doctor.specilization }})</span>
+        {% endif %}
+    </div>
+
+    {% if appointments %}
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle bg-white">
+            <thead class="table-light">
+                <tr>
+                    <th>Token #</th>
+                    <th>Patient</th>
+                    <th>Contact</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appt in appointments %}
+                <tr>
+                    <td><span class="badge bg-dark">#{{ appt.token_number }}</span></td>
+                    <td>{{ appt.patient.first_name|default:appt.patient.username }} {{ appt.patient.last_name }}</td>
+                    <td>{{ appt.patient.mobile|default:"—" }}</td>
+                    <td>{{ appt.appointment_date }}</td>
+                    <td>{{ appt.appointment_time }}</td>
+                    <td>{{ appt.reason|default:"—" }}</td>
+                    <td>
+                        <span class="badge {% if appt.status == 'Approved' %}bg-success{% elif appt.status == 'Completed' %}bg-secondary{% elif appt.status == 'Cancelled' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+                            {{ appt.status }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if appt.status == 'Pending' %}
+                        <form method="post" action="{% url 'update_appointment_status' appt.id 'Approved' %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                        </form>
+                        <form method="post" action="{% url 'update_appointment_status' appt.id 'Cancelled' %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                        </form>
+                        {% elif appt.status == 'Approved' %}
+                        <form method="post" action="{% url 'update_appointment_status' appt.id 'Completed' %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-primary btn-sm">Complete</button>
+                        </form>
+                        {% else %}
+                        —
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-warning text-center">No patient appointments queued yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

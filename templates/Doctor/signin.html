@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Contact Start -->
+<div class="container-fluid pt-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 500px;">
+            <h1 class="display-4">Patient SignIn</h1>
+        </div>
+
+        <div class="row">
+            <div class="col-12" style="height: 100px;">
+                <div class="position-relative h-100">
+
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center position-relative" style="margin-top: -200px; z-index: 1;">
+            <div class="col-lg-8">
+                <div class="bg-white rounded p-5 m-5 mb-0">
+                    <form name="cont-frm" method="post" novalidate>
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            {% for f in form %}
+                            <div class="col-12">
+                                {{f.label}} &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-danger">{{f.errors | striptags}}</span>
+                                {{f}}
+                            </div>
+                            {% endfor %}
+                            <div class="col-12">
+                                <button class="btn btn-primary w-100 py-3" type="submit">SignIn</button>
+                            </div>
+                        </div>
+                    </form>
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger text-center" role="alert">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+                    Don't have account? <a href="{% url 'patient_register' %}">Click here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Contact End -->
+
+
+<!-- Footer Start -->
+{% endblock %}

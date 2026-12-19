@@ -1,0 +1,305 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} MediQueue | Home {% endblock %}
+{% block content %}
+    <div class="container">
+    <!-- IMAGE SLIDER -->
+    <div id="clinicSlider" class="carousel slide mt-4" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#clinicSlider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#clinicSlider" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#clinicSlider" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+
+      <div class="carousel-inner rounded-4">
+        <div class="carousel-item active">
+          <img
+            class="hero-image"
+            src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80"
+            alt="Clinic">
+          <div class="carousel-caption">
+            <h3>World-Class Healthcare</h3>
+            <p>Modern facilities and caring specialists.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <img
+            class="hero-image"
+            src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=80"
+            alt="Medical team">
+          <div class="carousel-caption">
+            <h3>Expert Doctors</h3>
+            <p>Find experienced healthcare professionals.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <img
+            class="hero-image"
+            src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80"
+            alt="Patient care">
+          <div class="carousel-caption">
+            <h3>Easy Appointments &amp; Live Queue</h3>
+            <p>Choose a doctor, reserve your slot, and get an instant queue token.</p>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="carousel-control-prev" data-bs-target="#clinicSlider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous</span>
+      </button>
+      <button type="button" class="carousel-control-next" data-bs-target="#clinicSlider" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+    <!-- PAGE HEADING AND SEARCH -->
+    <section class="text-center py-5">
+      <h1 class="fw-bold text-primary">Healthcare at Your Fingertips</h1>
+      <p class="text-muted mb-4">Find a doctor, book a consultation, and track your queue token.</p>
+    </section>
+
+    <!-- DEPARTMENTS -->
+    {% if departments %}
+    <section id="specialties" class="py-4">
+      <h2 class="section-title">Our Departments</h2>
+      <p class="text-center text-muted mb-4">Click a department to filter doctors, or open it to learn more.</p>
+      <div class="row g-3">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="dept-tile specialty-card active-spec" onclick="filterDepartment('', this)">
+            <div class="dept-thumb"><i class="fas fa-hospital"></i></div>
+            <div class="dept-tile-body"><h6>All Departments</h6><small>Show every doctor</small></div>
+          </div>
+        </div>
+        {% for dept in departments %}
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="dept-tile specialty-card" onclick="filterDepartment('{{ dept.name|lower|escapejs }}', this)">
+            <div class="dept-thumb">{% if dept.photo %}<img src="{{ dept.photo.url }}" alt="{{ dept.name }}" loading="lazy">{% else %}<i class="fas fa-clinic-medical"></i>{% endif %}</div>
+            <div class="dept-tile-body">
+              <h6>{{ dept.name }}</h6>
+              <small>{{ dept.doctor_count }} doctor{{ dept.doctor_count|pluralize }} &middot; </small><a href="{% url 'department_detail' dept.slug %}" onclick="event.stopPropagation()">Learn more</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% else %}
+    <section id="specialties" class="py-4">
+      <h2 class="section-title">Medical Specialties</h2>
+      <p class="text-center text-muted mb-4">Click a specialty to filter available doctors.</p>
+
+      <div class="row g-3 justify-content-center">
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="specialty-card text-center active-spec" onclick="filterSpecialty('', this)">
+            <div class="fs-2 mb-1">🏥</div>
+            <h6 class="mb-0">All Specialties</h6>
+          </div>
+        </div>
+        {% for spec in specialties %}
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="specialty-card text-center" onclick="filterSpecialty('{{ spec|escapejs }}', this)">
+            <div class="fs-2 mb-1">🩺</div>
+            <h6 class="mb-0">{{ spec }}</h6>
+          </div>
+        </div>
+        {% empty %}
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="specialty-card text-center" onclick="filterSpecialty('General Physician', this)">
+            <div class="fs-2 mb-1">🩺</div>
+            <h6 class="mb-0">General Physician</h6>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="specialty-card text-center" onclick="filterSpecialty('Cardiologist', this)">
+            <div class="fs-2 mb-1">❤️</div>
+            <h6 class="mb-0">Cardiologist</h6>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="specialty-card text-center" onclick="filterSpecialty('Dermatologist', this)">
+            <div class="fs-2 mb-1">✨</div>
+            <h6 class="mb-0">Dermatologist</h6>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% endif %}
+
+    <!-- DOCTOR LIST -->
+    <section id="doctors" class="py-5">
+      <h2 class="section-title">Our Doctors</h2>
+      <p class="text-center text-muted mb-4">Select a doctor to request an appointment.</p>
+
+      <div class="row g-4" id="doctorList">
+        {% for doc in doctors %}
+          <div class="col-12 col-md-6 col-lg-4 doctor-item" data-doctor-id="{{ doc.id }}" data-department="{{ doc.department.name|lower }}" data-specialty="{{ doc.specilization|lower }}">
+            <div class="doctor-card d-flex flex-column justify-content-between">
+              <div>
+                {% include 'partials/doctor_photo.html' with doc=doc %}
+                <h5>{{ doc.name }}</h5>
+                <span class="badge bg-info text-dark me-1">{{ doc.specilization }}</span>
+                <p class="mt-3 mb-2 text-muted">{{ doc.degree }} | {{ doc.experience_years }} Years Experience</p>
+                {% if doc.bio %}
+                <p class="small text-secondary">{{ doc.bio|truncatewords:18 }}</p>
+                {% endif %}
+              </div>
+              <div class="mt-3 d-flex gap-2 justify-content-center">
+                <a href="{% url 'doctor_detail' doc.id %}" class="btn btn-outline-secondary btn-sm">Details</a>
+                {% if user.is_authenticated %}
+                  {% if user.role != 'doctor' %}
+                  <button
+                    type="button"
+                    class="btn main-color btn-sm"
+                    onclick="openBooking('{{ doc.id }}', '{{ doc.name|escapejs }}')">
+                    Book Visit
+                  </button>
+                  {% endif %}
+                {% else %}
+                  <button
+                    type="button"
+                    class="btn main-color btn-sm"
+                    data-bs-toggle="modal"
+                    data-bs-target="#loginModal">
+                    Login to Book
+                  </button>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% empty %}
+          <p class="text-center text-muted">No doctors available right now.</p>
+        {% endfor %}
+      </div>
+
+      <p id="noDoctors" class="text-center text-danger mt-3" style="display:none;">
+        No matching doctor found.
+      </p>
+    </section>
+
+
+    </div><!-- /.container -->
+
+
+
+  <!-- BOOKING MODAL -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title"><i class="bi bi-calendar-check me-2"></i>Book Appointment</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form method="POST" action="{% url 'quick_book_appointment' %}">
+            {% csrf_token %}
+            <input type="hidden" name="doctor_id" id="modalDoctorId">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Doctor</label>
+              <input type="text" id="modalDoctorName" class="form-control bg-light" readonly>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Appointment Date</label>
+              <input type="date" name="appointment_date" id="modalDate" class="form-control" min="{{ today }}" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Time Slot</label>
+              <select name="appointment_time" id="modalTime" class="form-select" required>
+                <option value="">Choose a date to see free slots</option>
+              </select>
+              <div id="modalSlotHint" class="form-text"></div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Reason / Symptoms (Optional)</label>
+              <textarea name="reason" class="form-control" rows="2" placeholder="Briefly describe your symptoms"></textarea>
+            </div>
+            <button type="submit" id="modalSubmit" class="btn main-color w-100 py-2" disabled>Confirm & Get Queue Token</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+{% endblock %}
+
+{% block extra_js %}
+{% include 'partials/slot_picker.html' %}
+  <script>
+    const SLOTS_URL = "{% url 'doctor_slots' 0 %}";          // /doctor/0/slots/
+    const TODAY = "{{ today }}";
+    const modalDate = document.getElementById("modalDate");
+    const modalDoctorId = document.getElementById("modalDoctorId");
+
+    const modalPicker = SlotPicker({
+      dateInput: modalDate,
+      timeSelect: document.getElementById("modalTime"),
+      hint: document.getElementById("modalSlotHint"),
+      submitBtn: document.getElementById("modalSubmit"),
+      url: function () {
+        return modalDoctorId.value
+          ? SLOTS_URL.replace("/0/", "/" + encodeURIComponent(modalDoctorId.value) + "/")
+          : null;
+      }
+    });
+
+    function openBooking(docId, docName) {
+      modalDoctorId.value = docId;
+      document.getElementById("modalDoctorName").value = docName;
+      if (!modalDate.value || modalDate.value < TODAY) modalDate.value = TODAY;
+      modalPicker.load();
+      bootstrap.Modal.getOrCreateInstance(document.getElementById("bookingModal")).show();
+    }
+
+    // ---------------------------------------------- doctor search + filters
+    const filters = { department: "", specialty: "", query: "" };
+
+    function applyFilters() {
+      let found = 0;
+      document.querySelectorAll(".doctor-item").forEach(function (card) {
+        const dept = (card.dataset.department || "").toLowerCase();
+        const spec = (card.dataset.specialty || "").toLowerCase();
+        const matches =
+          (!filters.department || dept === filters.department) &&
+          (!filters.specialty || spec.includes(filters.specialty)) &&
+          (!filters.query || card.innerText.toLowerCase().includes(filters.query));
+        card.style.display = matches ? "" : "none";
+        if (matches) found++;
+      });
+      const noDocEl = document.getElementById("noDoctors");
+      if (noDocEl) noDocEl.style.display = found === 0 ? "block" : "none";
+      const msgEl = document.getElementById("searchMessage");
+      if (msgEl) msgEl.textContent = filters.query ? "Showing " + found + " matching doctor(s)" : "";
+    }
+
+    function setActiveCard(el) {
+      document.querySelectorAll(".specialty-card").forEach(function (c) { c.classList.remove("active-spec"); });
+      if (el) el.classList.add("active-spec");
+    }
+
+    function filterDepartment(name, el) {
+      filters.department = (name || "").toLowerCase().trim();
+      filters.specialty = "";
+      setActiveCard(el);
+      applyFilters();
+    }
+
+    function filterSpecialty(name, el) {
+      filters.specialty = (name || "").toLowerCase().trim();
+      filters.department = "";
+      setActiveCard(el);
+      applyFilters();
+    }
+
+    const searchBox = document.getElementById("doctorSearch");
+    if (searchBox) {
+      searchBox.addEventListener("input", function () {
+        filters.query = searchBox.value.toLowerCase().trim();
+        applyFilters();
+      });
+    }
+  </script>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% with url_name=request.resolver_match.url_name %}
+<nav class="navbar navbar-expand-xl sticky-top shadow-sm py-3">
+  <div class="container">
+    <a class="brand navbar-brand" href="{% url 'home' %}">
+      <i class="bi bi-heart-pulse-fill"></i> MediQueue
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto mb-2 mb-xl-0">
+        <li class="nav-item"><a class="nav-link {% if url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link {% if url_name == 'department_list' or url_name == 'department_detail' %}active{% endif %}" href="{% url 'department_list' %}">Departments</a></li>
+        <li class="nav-item"><a class="nav-link {% if url_name == 'profilepg' or url_name == 'doctor_detail' %}active{% endif %}" href="{% url 'profilepg' %}">Our Doctors</a></li>
+        <li class="nav-item"><a class="nav-link {% if url_name == 'abpage' %}active{% endif %}" href="{% url 'abpage' %}">About Us</a></li>
+        <li class="nav-item">
+          <button type="button" class="nav-link nav-ai" data-chatbot-open aria-haspopup="dialog" aria-expanded="false">
+            <i class="bi bi-robot me-1"></i>AI Doctor Finder
+          </button>
+        </li>
+        <li class="nav-item"><a class="nav-link {% if url_name == 'servicepage' %}active{% endif %}" href="{% url 'servicepage' %}">Services</a></li>
+        <li class="nav-item"><a class="nav-link {% if url_name == 'contpage' %}active{% endif %}" href="{% url 'contpage' %}">Contact</a></li>
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          {% if user.role == 'doctor' %}
+            <a class="nav-link {% if url_name == 'doctor_dashboard' %}active{% endif %}" href="{% url 'doctor_dashboard' %}">Doctor Queue</a>
+          {% else %}
+            <a class="nav-link {% if url_name == 'my_appointments' %}active{% endif %}" href="{% url 'my_appointments' %}">My Appointments</a>
+          {% endif %}
+        </li>
+        {% endif %}
+      </ul>
+
+      <div class="navbar-actions">
+        {% if user.is_authenticated %}
+          <div class="dropdown">
+            <button class="btn btn-outline-primary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-person-circle me-1"></i>{{ user.get_full_name|default:user.username }}
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              {% if user.is_superuser or user.is_staff %}
+                <li><a class="dropdown-item" href="/admin/">Admin Panel</a></li>
+              {% endif %}
+              {% if user.role == 'doctor' %}
+                <li><a class="dropdown-item" href="{% url 'doctor_dashboard' %}">Dashboard</a></li>
+              {% elif user.role == 'patient' %}
+                <li><a class="dropdown-item" href="{% url 'patient_dashboard' %}">Dashboard</a></li>
+                <li><a class="dropdown-item" href="{% url 'my_appointments' %}">My Appointments</a></li>
+              {% endif %}
+              <li><a class="dropdown-item" href="{% url 'update_profile' %}">Update Profile</a></li>
+              <li><a class="dropdown-item" href="{% url 'change_password' %}">Change Password</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="{% url 'logout' %}">Logout</a></li>
+            </ul>
+          </div>
+        {% else %}
+          <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+          <a class="btn main-color" href="{% url 'patient_register' %}">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+{% endwith %}

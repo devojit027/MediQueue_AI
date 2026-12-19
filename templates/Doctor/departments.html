@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Departments | MediQueue{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <h1 class="fw-bold">Our Departments</h1>
+    <p class="mb-0">Specialised care across every department of our medical hub.</p>
+  </div>
+
+  {% if departments %}
+  <div class="dept-toolbar">
+    <span class="count"><strong>{{ departments|length }}</strong> department{{ departments|length|pluralize }}</span>
+    <label class="dept-search mb-0">
+      <i class="fas fa-search"></i>
+      <input type="search" id="deptSearch" placeholder="Search departments..." aria-label="Search departments">
+    </label>
+  </div>
+  {% endif %}
+
+  <div class="row g-4 pb-5" id="deptGrid">
+    {% for dept in departments %}
+    <div class="col-12 col-sm-6 col-lg-4 dept-item" data-name="{{ dept.name|lower }} {{ dept.description|lower|truncatechars:200 }}">
+      <a href="{% url 'department_detail' dept.slug %}" class="text-decoration-none text-reset d-block h-100">
+        <article class="dept-card">
+          <div class="dept-media">
+            {% if dept.photo %}<img src="{{ dept.photo.url }}" alt="{{ dept.name }}" loading="lazy">{% else %}<div class="dept-img-placeholder"><i class="fas fa-clinic-medical"></i></div>{% endif %}
+            <div class="dept-media-title">
+              <span class="dept-count"><i class="fas fa-user-md"></i>{{ dept.doctors.count }} doctor{{ dept.doctors.count|pluralize }}</span>
+              <h5>{{ dept.name }}</h5>
+            </div>
+          </div>
+          <div class="dept-body">
+            <p>{{ dept.description|default:"Specialised care from our expert team." }}</p>
+            <div class="dept-footer">
+              <span class="dept-link">View department</span>
+              <span class="dept-arrow"><i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </article>
+      </a>
+    </div>
+    {% empty %}
+      <div class="col-12"><div class="empty-state"><i class="fas fa-hospital d-block"></i>No departments added yet.</div></div>
+    {% endfor %}
+    <div class="col-12 d-none" id="deptNoMatch"><div class="empty-state"><i class="fas fa-search d-block"></i>No department matches your search.</div></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    const input = document.getElementById("deptSearch");
+    if (!input) return;
+    input.addEventListener("input", function () {
+      const q = this.value.trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll(".dept-item").forEach(function (el) {
+        const ok = el.dataset.name.includes(q);
+        el.classList.toggle("d-none", !ok);
+        if (ok) shown++;
+      });
+      document.getElementById("deptNoMatch").classList.toggle("d-none", shown > 0);
+    });
+  })();
+</script>
+{% endblock %}

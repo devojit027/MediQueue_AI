@@ -1,0 +1,6 @@
+# secrets - never commit your real API key
+.env
+
+# python
+__pycache__/
+*.py[cod]

@@ -1,0 +1,15 @@
+<div class="doctor-card d-flex flex-column justify-content-between">
+  <div>
+    {% include 'partials/doctor_photo.html' with doc=doc %}
+    <h5>{{ doc.name }}</h5>
+    <span class="badge bg-info text-dark me-1">{{ doc.specilization }}</span>
+    <p class="mt-3 mb-2 text-muted">{{ doc.degree }} | {{ doc.experience_years }} Years Experience</p>
+    {% if doc.bio %}<p class="small text-secondary">{{ doc.bio|truncatewords:18 }}</p>{% endif %}
+  </div>
+  <div class="mt-3 d-flex gap-2 justify-content-center">
+    <a href="{% url 'doctor_detail' doc.id %}" class="btn btn-outline-secondary btn-sm">View Profile</a>
+    {% if not user.is_authenticated %}
+      <button type="button" class="btn main-color btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">Login to Book</button>
+    {% endif %}
+  </div>
+</div>

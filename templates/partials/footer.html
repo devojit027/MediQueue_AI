@@ -1,0 +1,53 @@
+<footer class="mt-5 pt-5 pb-3">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <h3 class="text-white"><i class="bi bi-heart-pulse-fill"></i> MediQueue</h3>
+        <p>
+          MediQueue is a modern online doctor appointment platform designed to take 
+          the wait out of healthcare. We connect patients with verified general physicians and
+           specialists for seamless in-clinic visits. With instant 
+           slot booking,real-time queue updates. We make managing your 
+           family's health simple, fast, and stress-free.
+        </p>
+      </div>
+ 
+      <div class="col-6 col-md-3 col-lg-2">
+        <h5 class="text-white">Quick Links</h5>
+        <ul class="list-unstyled footer-links">
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'department_list' %}">Departments</a></li>
+          <li><a href="{% url 'profilepg' %}">Our Doctors</a></li>
+          <li><a href="{% url 'abpage' %}">About Us</a></li>
+          <li><a href="{% url 'servicepage' %}">Services</a></li>
+          <li><a href="{% url 'contpage' %}">Contact</a></li>
+          <li><button type="button" class="footer-link-btn" data-chatbot-open><i class="bi bi-robot me-1"></i>AI Doctor Finder</button></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-3">
+        <h5 class="text-white">Departments</h5>
+        <ul class="list-unstyled footer-links">
+          {% for dept in footer_departments %}
+            <li><a href="{% url 'department_detail' dept.slug %}">{{ dept.name }}</a></li>
+          {% empty %}
+            <li class="text-secondary">Coming soon</li>
+          {% endfor %}
+          <li><a href="{% url 'department_list' %}" class="fw-semibold">View all &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-3">
+        <h5 class="text-white">Contact</h5>
+        <ul class="list-unstyled footer-links">
+          <li>MediQueue Clinic</li>
+          <li><i class="bi bi-telephone me-2"></i><a href="tel:+910123456789">+91 33 2519 2280</a></li>
+          <li><i class="bi bi-envelope me-2"></i><a href="mailto:mediqueueclinic@gmail.com">mediqueueclinic@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-secondary mt-4 mb-3">
+    <div class="text-center"><small>&copy; {% now "Y" %} MediQueue. All Rights Reserved.</small></div>
+  </div>
+</footer>

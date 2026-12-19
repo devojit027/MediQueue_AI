@@ -1,0 +1,75 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Registration | Hospital Management{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+<div class="row justify-content-center mt-4">
+
+    <div class="col-md-7">
+
+        <div class="card shadow dashboard-card">
+
+            <div class="card-header bg-success text-white text-center">
+                <h4 class="mb-0">User Registration</h4>
+            </div>
+
+            <div class="card-body p-4">
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small class="text-muted d-block">
+                                    {{ field.help_text }}
+                                </small>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <div class="text-danger small">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                    {% endfor %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <button type="submit"
+                            class="btn btn-success w-100">
+                        Register
+                    </button>
+
+                </form>
+
+                <div class="text-center mt-3">
+                    Already have an account?
+                    <a href="{% url 'login' %}">Login</a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</div>
+{% endblock %}

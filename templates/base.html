@@ -1,0 +1,298 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MediQueue - Healthcare Platform{% endblock %}</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    .brand {
+      color: #0284c7;
+      font-size: 25px;
+      font-weight: bold;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .main-color {
+      background: #0284c7;
+      color: white;
+      border: none;
+    }
+    .main-color:hover {
+      background: #0369a1;
+      color: white;
+    }
+    .section-title {
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .doctor-card, .specialty-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 15px;
+      padding: 22px;
+      height: 100%;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .specialty-card { cursor: pointer; }
+    .specialty-card.active-spec {
+      border-color: #0284c7;
+      background: #e0f2fe;
+    }
+    .doctor-card:hover, .specialty-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .08);
+    }
+    .doctor-card { text-align: center; }
+    .doctor-icon { font-size: 45px; margin-bottom: 10px; }
+
+    .navbar {
+      background: rgba(255, 255, 255, .96) !important;
+      border-bottom: 1px solid #e2e8f0;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 1030;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .navbar-collapse { flex-grow: 0; }
+    .navbar-nav { align-items: center; gap: 5px; }
+    .navbar-nav .nav-link {
+      color: #334155;
+      font-weight: 600;
+      padding: 10px 12px !important;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: .2s;
+    }
+    .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+      color: #0284c7;
+      background: #e0f2fe;
+    }
+    /* "AI Doctor Finder" is a <button> that opens the chat window */
+    .navbar-nav .nav-link.nav-ai {
+      border: 1px solid #bae6fd;
+      background: #f0f9ff;
+      color: #0369a1;
+      cursor: pointer;
+    }
+    .navbar-nav .nav-link.nav-ai:hover, .navbar-nav .nav-link.nav-ai.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+    @media (max-width: 1199.98px) {
+      .navbar-nav { align-items: stretch; margin-top: 12px; }
+      .navbar-actions { margin: 12px 0 4px; }
+    }
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: 12px;
+    }
+    .navbar-actions .btn { white-space: nowrap; }
+    .navbar-toggler {
+      border: 2px solid #0284c7;
+      border-radius: 10px;
+      padding: 7px 11px;
+      box-shadow: none !important;
+    }
+    .hero-image {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      filter: brightness(65%);
+    }
+    .carousel-caption {
+      background: rgba(0, 0, 0, .55);
+      border-radius: 12px;
+      padding: 18px;
+      max-width: 650px;
+      margin: auto;
+    }
+    footer { background: #09121e; color: #cbd5e1; }
+    footer a { color: #cbd5e1; text-decoration: none; }
+    footer a:hover { color: #38bdf8; }
+    .footer-links li { margin-bottom: 8px; }
+    .footer-link-btn { background: none; border: 0; padding: 0; color: #cbd5e1; font: inherit; cursor: pointer; }
+    .footer-link-btn:hover { color: #38bdf8; }
+    section[id] { scroll-margin-top: 100px; }
+  
+    main { min-height: 60vh; }
+    .dashboard-card { border-radius: 14px; border: 1px solid #e2e8f0; }
+    .doctor-photo {
+      width: 110px; height: 110px; border-radius: 50%; object-fit: cover;
+      border: 4px solid #e0f2fe; margin: 0 auto 12px; display: block; background: #f1f5f9;
+    }
+    .doctor-photo-lg { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 6px solid #e0f2fe; }
+    .doctor-photo-placeholder {
+      width: 110px; height: 110px; border-radius: 50%; margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: #e0f2fe; color: #0284c7; font-size: 48px;
+    }
+    /* ---------- Departments ---------- */
+    .dept-toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin:-8px 0 28px; }
+    .dept-toolbar .count { color:#64748b; font-size:15px; }
+    .dept-search { position:relative; width:100%; max-width:340px; }
+    .dept-search i { position:absolute; left:16px; top:50%; transform:translateY(-50%); color:#94a3b8; }
+    .dept-search input { width:100%; border:1px solid #e2e8f0; border-radius:999px; padding:11px 18px 11px 42px; background:#fff; outline:none; transition:border-color .2s, box-shadow .2s; }
+    .dept-search input:focus { border-color:#0284c7; box-shadow:0 0 0 4px rgba(2,132,199,.15); }
+
+    .dept-card { position:relative; display:flex; flex-direction:column; height:100%; background:#fff; border:1px solid #e2e8f0;
+      border-radius:22px; overflow:hidden; text-align:left; box-shadow:0 1px 3px rgba(15,23,42,.05);
+      transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+    .dept-card:hover { transform:translateY(-6px); border-color:#bae6fd; box-shadow:0 22px 44px -18px rgba(2,132,199,.45); }
+    .dept-media { position:relative; height:220px; overflow:hidden; background:linear-gradient(135deg,#e0f2fe,#bae6fd); }
+    .dept-media img { width:100%; height:100%; object-fit:cover; transition:transform .7s ease; }
+    .dept-card:hover .dept-media img { transform:scale(1.07); }
+    .dept-media::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(3,37,65,0) 35%, rgba(3,37,65,.85) 100%); }
+    .dept-img-placeholder { width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#0284c7; font-size:56px; opacity:.85; }
+    .dept-media-title { position:absolute; z-index:2; left:20px; right:20px; bottom:16px; color:#fff; }
+    .dept-media-title h5 { margin:0; font-weight:800; font-size:22px; letter-spacing:-.01em; text-shadow:0 2px 10px rgba(0,0,0,.25); }
+    .dept-count { display:inline-flex; align-items:center; gap:6px; margin-bottom:8px; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.35);
+      color:#fff; font-size:12px; font-weight:600; padding:4px 11px; border-radius:999px; backdrop-filter:blur(6px); }
+    .dept-body { padding:18px 20px 20px; display:flex; flex-direction:column; flex:1; }
+    .dept-body p { color:#64748b; font-size:14.5px; line-height:1.6; margin-bottom:18px; flex:1;
+      display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    .dept-footer { display:flex; align-items:center; justify-content:space-between; padding-top:14px; border-top:1px solid #f1f5f9; }
+    .dept-link { font-size:14px; font-weight:600; color:#0284c7; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .dept-arrow { width:38px; height:38px; border-radius:50%; background:#e0f2fe; color:#0284c7; display:flex; align-items:center; justify-content:center; transition:background .25s, color .25s, transform .25s; }
+    .dept-card:hover .dept-arrow { background:#0284c7; color:#fff; transform:translateX(3px); }
+
+    /* compact tiles on the home page */
+    .dept-tile { display:flex; gap:14px; align-items:center; height:100%; padding:14px; background:#fff; border:1px solid #e2e8f0; border-radius:18px;
+      cursor:pointer; transition:transform .25s, box-shadow .25s, border-color .25s; }
+    .dept-tile:hover { transform:translateY(-3px); border-color:#bae6fd; box-shadow:0 14px 30px -16px rgba(2,132,199,.45); }
+    .dept-tile.active-spec { border-color:#0284c7; background:#f0f9ff; box-shadow:0 0 0 3px rgba(2,132,199,.2); }
+    .dept-thumb { flex:0 0 64px; width:64px; height:64px; border-radius:16px; overflow:hidden; background:linear-gradient(135deg,#e0f2fe,#bae6fd);
+      display:flex; align-items:center; justify-content:center; color:#0284c7; font-size:26px; }
+    .dept-thumb img { width:100%; height:100%; object-fit:cover; }
+    .dept-tile-body { min-width:0; flex:1; }
+    .dept-tile-body h6 { margin:0 0 2px; font-weight:700; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .dept-tile-body small { color:#64748b; }
+    .dept-tile-body a { font-size:13px; font-weight:600; color:#0284c7; text-decoration:none; }
+    .dept-tile-body a:hover { text-decoration:underline; }
+
+    /* department detail */
+    .crumbs { display:flex; gap:8px; align-items:center; font-size:14px; color:#64748b; margin:20px 0 18px; flex-wrap:wrap; }
+    .crumbs a { color:#0284c7; text-decoration:none; font-weight:500; }
+    .crumbs a:hover { text-decoration:underline; }
+    .crumbs i { font-size:10px; color:#cbd5e1; }
+    .dept-hero { display:grid; grid-template-columns:1.1fr .9fr; gap:0; background:#fff; border:1px solid #e2e8f0; border-radius:28px; overflow:hidden;
+      box-shadow:0 20px 50px -30px rgba(15,23,42,.35); margin-bottom:56px; }
+    .dept-hero-text { padding:48px; display:flex; flex-direction:column; justify-content:center; }
+    .dept-eyebrow { color:#0284c7; font-weight:700; text-transform:uppercase; letter-spacing:.12em; font-size:12px; margin-bottom:10px; }
+    .dept-hero-text h1 { font-weight:800; font-size:clamp(32px,4vw,48px); letter-spacing:-.02em; color:#0f172a; margin-bottom:14px; }
+    .dept-hero-text p { color:#475569; font-size:16.5px; line-height:1.7; white-space:pre-line; margin-bottom:26px; }
+    .dept-stats { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:28px; }
+    .dept-stat { display:flex; align-items:center; gap:10px; padding:10px 16px; border-radius:14px; background:#f0f9ff; color:#0369a1; font-weight:600; font-size:14px; }
+    .dept-stat i { width:32px; height:32px; border-radius:10px; background:#0284c7; color:#fff; display:flex; align-items:center; justify-content:center; font-size:14px; }
+    .dept-hero-img { position:relative; min-height:380px; background:linear-gradient(135deg,#0284c7,#0c4a6e); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.85); font-size:90px; }
+    .dept-hero-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    @media (max-width: 991px) {
+      .dept-hero { grid-template-columns:1fr; }
+      .dept-hero-img { order:-1; min-height:240px; }
+      .dept-hero-text { padding:28px; }
+    }
+    .page-header { position: relative; overflow: hidden; background: linear-gradient(135deg, #0284c7, #0c4a6e); color: white;
+      border-radius: 24px; padding: 56px 24px; margin: 24px 0 40px; text-align: center; }
+    .page-header::after { content: ""; position: absolute; width: 320px; height: 320px; border-radius: 50%; right: -90px; top: -120px;
+      background: rgba(255,255,255,.08); }
+    .page-header p { color: rgba(255,255,255,.85); }
+    .empty-state { text-align: center; padding: 48px 20px; border: 2px dashed #cbd5e1; border-radius: 20px; color: #64748b; background: #fff; }
+    .empty-state i { font-size: 40px; color: #94a3b8; margin-bottom: 10px; }
+    .back-to-top { position: fixed; left: 24px; bottom: 24px; z-index: 99; display: none; }
+    .back-to-top, .back-to-top:hover { background: #0284c7; border-color: #0284c7; color: #fff; }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  {% include 'partials/navbar.html' %}
+
+  <main id="top">
+    {% if messages %}
+      <div class="container mt-3">
+        {% for message in messages %}
+          <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title"><i class="bi bi-person-circle me-2"></i>Sign In to MediQueue</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Username</label>
+              <input type="text" name="username" class="form-control" placeholder="Enter your username" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Password</label>
+              <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn main-color w-100 py-2">Login</button>
+          </form>
+          <hr>
+          <div class="text-center small">
+            New to MediQueue?
+            <a href="{% url 'patient_register' %}" class="fw-semibold">Register as Patient</a> |
+            <a href="{% url 'doctor_register' %}" class="fw-semibold">Register as Doctor</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  {% include 'partials/footer.html' %}
+  {% include 'partials/chatbot.html' %}
+
+  <a href="#top" class="btn btn-primary rounded-circle back-to-top" id="backToTop"><i class="bi bi-arrow-up"></i></a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Close the mobile menu after a link is tapped
+    document.querySelectorAll("#mainNavbar .nav-link:not(.dropdown-toggle)").forEach(function(link) {
+      link.addEventListener("click", function() {
+        const navbar = document.getElementById("mainNavbar");
+        if (window.innerWidth < 1200) {
+          const collapse = bootstrap.Collapse.getInstance(navbar);
+          if (collapse) collapse.hide();
+        }
+      });
+    });
+    const backToTop = document.getElementById("backToTop");
+    window.addEventListener("scroll", function() {
+      backToTop.style.display = window.scrollY > 300 ? "inline-block" : "none";
+    });
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
